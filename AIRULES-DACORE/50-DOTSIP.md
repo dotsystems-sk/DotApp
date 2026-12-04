@@ -566,7 +566,7 @@ $answer = DotSIP::dispatch('{"format":"dotsip.route","format_version":1,"directi
 // $answer->body()   === '{"format_version":2,"commands":[{"do":"answer"},{"do":"agent","agent":"agent-desk","rights":"right-1"}]}'
 ```
 
-A tool call (all four `caller` keys shown are required):
+A tool call (all three `caller` keys shown are required):
 
 ```json
 {"format":"dotsip.tool-call","format_version":1,"call_id":"c-1","tool":"opening_hours",
