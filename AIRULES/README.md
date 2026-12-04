@@ -184,6 +184,7 @@ Theory lives in `00`–`25`. **Ready copy-paste patterns** are in [examples/](ex
 | [19-VALIDATION-AND-INPUT.md](19-VALIDATION-AND-INPUT.md) | Validator, Input, Request, Response, HttpHelper, Limiter |
 | **[48-UPLOADER.md](48-UPLOADER.md)** | **Core class `Uploader`** — the only way to receive and store a visitor's file; API, result, serving, deleting — **open whenever a task stores an upload** |
 | **[49-CONNECTOR.md](49-CONNECTOR.md)** | **Connector** (`dotapp.connector.js` + core class `Connector`) — node graphs: universal nodes with inputs, outputs and an executor, own design of nodes, palette, saved state, graphs the server runs without a browser — **open whenever a task asks for a node editor, a flow / rule builder or a graphical configurator** |
+| **[50-DOTSIP.md](50-DOTSIP.md)** | **DotSIP telephony** (core part `DotSIP`, `app/parts/DotSIP.php`) — the webhook DotSIP posts to (dialplan, voice-agent tools, plan callbacks), the client that calls DotSIP (originate, live calls, history, recordings), provisioning — **open only when a task names a phone call, a PBX, an IVR menu, a voice agent, an extension, a call recording or DotSIP; skip it for everything else** |
 | [20-CACHE-LOGGER-SESSION.md](20-CACHE-LOGGER-SESSION.md) | Cache, Logger, **DSM** (never `$_SESSION`) |
 | [21-EMAIL-SMS-QR.md](21-EMAIL-SMS-QR.md) | Email/IMAP/POP3, SMS, QR |
 | [22-AI-SEARCH-MCP.md](22-AI-SEARCH-MCP.md) | AI drivers, FastSearch, MCP |

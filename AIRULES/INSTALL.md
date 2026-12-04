@@ -86,6 +86,7 @@ your-project/
     18-module-default-settings.mdc
     19-module-airules.mdc
     21-module-plan-folder.mdc
+    50-dotapp-dotsip.mdc         (alwaysApply: false — loaded only for a telephony / DotSIP task)
     html-via-renderer.mdc
     mysql-safe-ddl.mdc
     ux-ui-layout.mdc

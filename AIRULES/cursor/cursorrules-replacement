@@ -165,6 +165,12 @@ Module settings MUST have fallbacks in defaultSettings() (AIRULES/00 §2m):
 ## DACORE
 Optional admin module — NOT required for Part 1. Do not call DACore:* unless user asked.
 
+## TELEPHONY (ONLY WHEN THE TASK HAS IT)
+Phone call / PBX / IVR / voice agent / extension / call recording / DotSIP: core part DotSIP only.
+Read AIRULES/50-DOTSIP.md + AIRULES/examples/EX-19-dotsip-telephony.md before the first line.
+Webhook = /api/v1/dotsip/<Module>/{token} + secret via hash_equals + return DotSIP::handle($request); no CRC, no login, no ajaxReply.
+No telephony in the task → do not open those two files.
+
 ## LEARN MORE
 AIRULES/14-ANTIPATTERNS.md
 AIRULES/15-KNOWN-ISSUES.md

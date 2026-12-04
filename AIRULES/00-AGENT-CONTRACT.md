@@ -634,6 +634,7 @@ Full table: [14-ANTIPATTERNS.md](14-ANTIPATTERNS.md).
 36. **Shared public GET (MUST):** a well-known path another module may already own (`/sitemap.xml`, `/robots.txt`, `/rss.xml`, `/llms.txt`) is claimed with a string passthrough GET **and** `Router::after`. A second `Router::get` alone is a silent miss. Canonical: [03](03-MODULES-AND-ROUTING.md).
 37. **Final control (MUST on request):** `/finalcontrol` inventories every control and fixes every finding in the same run. Canonical: [§2u](#2u-final-control-on-request--finalcontrol-must--law).
 38. **Database type and query style (MUST):** when planning database work, **ASK** the engine and whether new queries are QueryBuilder chains or `$qb->raw()`. No answer → QueryBuilder. A small edit keeps the style already in the file. Canonical: [§2v](#2v-database-type-and-query-style-must), [06](06-DATABASE.md).
+39. **Telephony (MUST — only when the task has it):** a phone call, a PBX, an IVR menu, a voice agent, an extension or a call recording goes through the core part **`DotSIP`** — never cURL / `HttpHelper` and never hand-written plan JSON. Its webhook is the **one** POST that is not behind CRC or a login (DotSIP is not a browser, items 3 and 13 do not apply to it): own prefix `/api/v1/dotsip/<Module>/{token}`, secret compared with `hash_equals()`, answered with `return DotSIP::handle($request);`. Open [50](50-DOTSIP.md) + [EX-19](examples/EX-19-dotsip-telephony.md) before the first line of such a task; a task with no telephony **skips both**.
 
 ---
 

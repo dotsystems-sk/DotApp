@@ -165,6 +165,7 @@ Master anti-hallucination table. When unsure, open `app/parts/` (read-only) and 
 | Desktop-only public header / hover-only nav / no drawer | Overlay drawer L/R; lock page scroll; drawer list scrolls; contacts+compact search in the drawer ([09](09-DOTAPP-JS-AND-BRIDGE.md) §3) |
 | Accept `.php` / trust browser MIME on upload | `Uploader::use('<Module>')->images()->receive()` — never `$_FILES` / `move_uploaded_file` / own checks ([48](48-UPLOADER.md)) |
 | Hand-made node editor (own SVG wires / drag code), a third-party flow library, or node behaviour "bound" by attributes | `dotapp.connector.js`: `graph.node(name).input().output().fn(function (inputs, node) {})` — everything a node does is its executor ([49](49-CONNECTOR.md)) |
+| Hand-made telephony: cURL / `HttpHelper` to DotSIP, a hand-written plan array, the DotSIP webhook behind CRC / login, or answered with `ajaxReply` | The core part `DotSIP`: `DotSIP::routeReply()` / `DotSIP::toolReply()`, `DotSIP::use('<name>')`, `return DotSIP::handle($request);` on `/api/v1/dotsip/<Module>/{token}` — every trap is in [50](50-DOTSIP.md) §10 (open only for telephony) |
 
 ## Config / security
 

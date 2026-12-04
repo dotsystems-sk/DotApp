@@ -124,6 +124,7 @@
 - [ ] List plan **asked** filters / sort / bulk / page size / DSM remember / CSV-if-it-fits; empty state + sticky header + match highlight shipped when required ([09](09-DOTAPP-JS-AND-BRIDGE.md) §3)
 - [ ] File/ZIP uploads use **`$dotapp().uploadFile`** + PHP **`Uploader`** — not `FormData` on `load()` / `<fo-rm>`, no `$_FILES` / `move_uploaded_file` / hand-written checks ([48](48-UPLOADER.md) §8)
 - [ ] Node graph / flow builder uses **`dotapp.connector.js`**: behaviour in `fn` / `init`, waiting executors return a Promise, API through `node.load` / `node.upload`, node settings in `node.data`, state read in PHP with `Connector::unpack()` ([49](49-CONNECTOR.md) §8)
+- [ ] **Only when the module talks to DotSIP** (phone calls, voice agent): everything goes through the part **`DotSIP`**, the webhook is walled by its secret path segment with no CRC, every handler still returns a valid reply — run the telephony checklist in [50](50-DOTSIP.md) §12. No telephony → not applicable
 - [ ] **Public website:** mobile nav is a L/R overlay drawer; page behind does not scroll while open; the drawer list scrolls; contacts + compact search live in the drawer unless large search is its own mobile section ([09](09-DOTAPP-JS-AND-BRIDGE.md) §3)
 
 ## Config / secrets checklist

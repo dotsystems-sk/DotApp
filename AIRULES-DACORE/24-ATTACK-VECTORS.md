@@ -176,6 +176,7 @@ There is **no `Response::headers()`**. Set headers with PHP `header()` **before*
 | Prompt injection | Text from users / DB / the web is **data** for the model. Its output **MUST NOT** be executed, put in SQL, or printed as HTML unescaped; validate it against your own whitelist | [22](22-AI-SEARCH-MCP.md) |
 | AI acting beyond the actor | An AI tool that writes **MUST** run the same `Auth::can` + owner scope as the manual path, and `ui_events` / `DACore.AI.UIEvent` only on the matching page | [34](34-DACORE-AI-TOOLS.md) §5 |
 | Unverified webhook | Verify the signature with `hash_hmac` + `hash_equals`, check a timestamp/replay window, then process; never trust a payload id alone | [11](11-AUTH-AND-CRYPTO.md) §8 |
+| Webhook of a sender that cannot sign (DotSIP telephony) | No signature is not "no wall": an unguessable secret path segment compared with `hash_equals()`, refused with **404**, the route registered only when the secret is set, optional `$request->firewall()`, HTTPS. Every field of the message stays untrusted; toll fraud, replayed tool calls and leaked numbers are in the file on the right | [50](50-DOTSIP.md) §2, §4 |
 | Envelope not checked | `HttpHelper::request` / `FastSearch::*` → check `['success']` before touching `['data']` | [18](18-ERROR-HANDLING-AND-RETURN-VALUES.md) |
 
 ---

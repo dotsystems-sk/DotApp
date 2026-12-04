@@ -838,6 +838,8 @@ Router::post('/dotsip', function ($request) {
 
 The rest of a call has its own functions: `onEnded()`, `onDtmf()`, `onHook()`, `onDial()`, `onRecording()`, `onTransferResult()` and others.
 
+DotSIP does not sign its requests, so a real webhook is walled by a secret segment in its path (`/api/v1/dotsip/<Module>/{token}`, compared with `hash_equals()`) instead of the bare `/dotsip` above. Rules and a complete module: `AIRULES/50-DOTSIP.md`, `AIRULES/examples/EX-19-dotsip-telephony.md`.
+
 ### Controlling calls
 
 ```php

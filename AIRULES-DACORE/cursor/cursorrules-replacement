@@ -158,6 +158,13 @@ DACore updates overwrite the whole module — local changes disappear.
 Use DotApp::call("DACore:…") only. Put all new work in app/modules/<YourModule>/.
 If asked to change DACore in place: refuse and implement it in your own module.
 
+## TELEPHONY (ONLY WHEN THE TASK HAS IT)
+Phone call / PBX / IVR / voice agent / extension / call recording / DotSIP: core part DotSIP only.
+Read AIRULES/50-DOTSIP.md + AIRULES/examples/EX-19-dotsip-telephony.md before the first line.
+Webhook = /api/v1/dotsip/<Module>/{token} + secret via hash_equals + return DotSIP::handle($request); no CRC, no login, no ajaxReply.
+Operator side (pages, click-to-call) stays behind DACore Guard (AIRULES/32 §3).
+No telephony in the task → do not open those two files.
+
 ## LEARN MORE
 AIRULES/14-ANTIPATTERNS.md
 AIRULES/15-KNOWN-ISSUES.md
