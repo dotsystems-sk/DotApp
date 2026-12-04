@@ -35,6 +35,7 @@
 - [Frontend: dotapp.js](#frontend-dotappjs)
 - [Uploader](#uploader)
 - [Connector](#connector)
+- [DotSIP](#dotsip)
 - [AI-ready development](#ai-ready-development)
 - [DACore admin module](#dacore-admin-module)
 - [Configuration](#configuration)
@@ -65,6 +66,7 @@ An application is a set of **modules**. A module wakes only on its own URLs, so 
 | **`dotapp.js`** | A light frontend library: selectors, secure `load()`, uploads, reactive add-ons |
 | **Uploader** | One safe entry point for visitor files — checked by content, images re-encoded |
 | **Connector** | Visual node graphs: universal nodes with any inputs and outputs, your own design, built in JS or described in PHP |
+| **DotSIP** | Native client for the [DotSIP](https://dotsip.eu) telephony engine: route calls, answer the tools of AI voice agents, control live calls |
 | **AI ready** | A shipped rulebook (`AIRULES/`) that agents follow to produce shippable modules |
 | **DACore** | The official admin module — login, 2FA, rights, menus — available free |
 | **PSR-4** | Works with Composer packages out of the box |
@@ -88,6 +90,7 @@ An application is a set of **modules**. A module wakes only on its own URLs, so 
 - **Apache** with `mod_rewrite` — the `.htaccess` is included; other web servers need equivalent rewrite rules
 - **Composer** — optional, for additional libraries
 - **Redis or Memcached** — optional, for sessions and cache
+- **PHP extension `curl`** — for the [DotSIP](#dotsip) library
 
 ## Installation
 
@@ -785,6 +788,82 @@ Mark a node with `->template()` and the user can stamp as many copies of it as t
 
 ---
 
+## DotSIP
+
+[DotSIP](https://dotsip.eu) is a telephony engine driven with JSON over HTTP: it answers and places calls, runs AI voice agents, and asks your application what to do with each call. DotSIP and DotApp are developed by the same author, so the client is part of the core: `Dotsystems\App\Parts\DotSIP`.
+
+The library does three things:
+
+- **Builds the replies** your application sends to DotSIP — what to do with a call, what a tool answers.
+- **Reads the messages** DotSIP posts to your application.
+- **Calls the DotSIP HTTP API** — calls, rooms, events, history, recordings, transcription, agents, models, tools, routes, rights, extensions, SIP accounts, firewall and settings.
+
+### Connecting
+
+One key in `app/config.php` is one DotSIP installation:
+
+```php
+Config::set('dotsip', 'office', [
+    'base_url' => 'http://127.0.0.1:19555',
+    'token'    => $token,
+    // optional: timeout, connect_timeout, verify_tls, ca_file, user_agent, api_key_header
+]);
+```
+
+Nothing is sent until a method asks for something.
+
+### Answering DotSIP
+
+DotSIP posts to your application when a call arrives and each time an AI agent uses a tool. Register one function per question and let one route receive them all:
+
+```php
+use Dotsystems\App\Parts\DotSIP;
+
+// A call arrived: what should happen with it?
+DotSIP::onCall(function ($ask) {
+    return DotSIP::routeReply()->answer()->agent('agent-desk')->rights('right-1');
+});
+
+// An AI agent used a tool
+DotSIP::onTool('check_opening_hours', function ($call) {
+    return DotSIP::toolReply()
+        ->ok(['hours' => '8:00 to 16:00'])
+        ->message('On Monday we are open from 8:00 to 16:00.');
+});
+
+Router::post('/dotsip', function ($request) {
+    return DotSIP::handle($request);
+});
+```
+
+The rest of a call has its own functions: `onEnded()`, `onDtmf()`, `onHook()`, `onDial()`, `onRecording()`, `onTransferResult()` and others.
+
+### Controlling calls
+
+```php
+$dotsip = DotSIP::use('office');
+
+$dotsip->call($callId)->play('hold.wav');
+$dotsip->call($callId)->hangup();
+
+// Place a call and connect it to extension 101
+$dotsip->calls()->originate(DotSIP::originate('+421905123456')->extension('101'));
+```
+
+### What the library guarantees
+
+- **Checked before sending.** A reply or request DotSIP would reject, ignore or change is refused in PHP, with the name of the rule that was broken.
+- **The API key stays private.** It is never part of an exception message, and the TLS certificate is checked unless the installation turns that off.
+- **No retries.** A repeated request could be a second phone call, so the client sends each request once.
+- **A live call always gets an answer.** When a handler throws, `handle()` replies with an error status DotSIP knows how to survive and writes the exception to the PHP error log.
+- **One exception family.** Everything the library throws extends `DotSIPException`: `DotSIPValidationException` before anything was sent, `DotSIPApiException` for an error status, `DotSIPTransportException` for a failed connection.
+
+All classes of the library live in one file, so the first call of a request goes to `DotSIP` itself (`DotSIP::use()`, `DotSIP::onCall()`, `DotSIP::config()`) — not to `DotSIPConfig` or `DotSIPClient`.
+
+Library version 0.1.0, for DotSIP 0.2.3 or newer. API documentation: [dotsip.eu/en/docs](https://dotsip.eu/en/docs).
+
+---
+
 ## AI-ready development
 
 DotApp ships with a rulebook written for AI agents. It tells an agent exactly how to write a module — routing, forms, database, frontend, error handling — and where it must not go.
@@ -911,6 +990,7 @@ Only the headline changes are listed here. Every version, including fix releases
 
 | Version | Highlights |
 | --- | --- |
+| **2.3.0** | [DotSIP](#dotsip) — native library for the DotSIP telephony engine |
 | **2.2.3** | Event listeners are isolated from each other — one failing listener no longer stops the rest |
 | **2.2.0** | [Uploader](#uploader) for safe file uploads · [Connector](#connector) for visual node graphs |
 | **2.1.0** | Major fix release across the core and `dotapp.js` |
