@@ -11,6 +11,7 @@ After **every** code chunk **and** before saying done: **MUST** grep this module
 
 | Check | Fail if |
 |-------|---------|
+| **PHP and cron (§2x)** | Application needs a persistent worker, hidden process, open browser, extra runtime or machine-specific setup. A cron task does not exit, lacks portable setup instructions or was enabled without a request. An exception lacks proof of necessity or prior explicit user approval. |
 | **CRC once** | `crcCheck()` in middleware/`before`/`#DACore:AuthTest@CRC!` **and** in the action; CRC on GET; CRC on `$request->upload()`; PHPDoc `CRCchecking —` names a prefix **and** the method still `crcCheck()`; a new public controller/middleware method with no `CRCchecking —` first line |
 | **IDs** | Plain `value="7"` / `data-id="7"` / `{{ var: $id }}` sent to the browser — need `{{ enc(Shop.item.id): $id }}` unique `$key2`. Path `{token}` / `redirectTo` with raw `Crypto::encrypt` / `{{ enc }}` (Apache `%2F` 404) — need `[A-Za-z0-9_-]+` seal. Pager `data-page` must be ciphertext (`AIRULES/40`, `AIRULES/33` §13) |
 | **Queries** | User input in SQL; `$qb->raw()` `?` that is not a binding (comments count) |

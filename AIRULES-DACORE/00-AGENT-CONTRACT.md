@@ -7,6 +7,8 @@ This is **DotApp** — not Laravel, Symfony, CodeIgniter, Blade, Twig, Eloquent,
 
 ---
 
+**Runtime rule (§2x).** PHP and finite cron jobs on shared hosting. No permanent workers or hidden processes. Other technology requires demonstrated necessity followed by explicit user approval.
+
 ## 1. Edit boundaries
 
 ### ALLOWED (edit freely when asked)
@@ -259,6 +261,7 @@ This is a **law**, not a reminder. Skipping it is a **bug**.
 
 | Check | How | Fail = stop and fix **now** |
 |-------|-----|-----------------------------|
+| **PHP and cron (§2x)** | Inspect application code, installers, scripts, deployment instructions and the clean-host setup. | Hidden process, unbounded PHP loop, machine-specific runtime, missing cron command or a non-PHP dependency without demonstrated necessity and explicit prior approval. |
 | **CRC once** | Count `crcCheck(` on **this POST’s** pipeline (middleware + `before` + `#DACore:AuthTest@CRC!` / `LoginAndCRC!` + action) **and** the action’s first PHPDoc line `CRCchecking —` | Two calls (first **burns** the token); CRC on GET/HTML login `before`; CRC on `$request->upload()`; action `crcCheck()` after a CRC API prefix; PHPDoc names a CRC prefix **and** the action still `crcCheck()`; controller/middleware public method with no `CRCchecking —` first line ([25](25-PERFORMANCE-AND-CODE-QUALITY.md) §7) |
 | **IDs encrypted** | Views / JS / JSON: `value=`, `data-*`, hidden, payload, **path `href` / `{token}`** | Plain `7` / `{{ var: $id }}` as an id sent to the browser. **MUST** `{{ enc(Shop.item.id): $id }}` with a unique `$key2` for form/`data-*`. **Path / `redirectTo` / `{token}`:** **MUST** seal `Crypto::encrypt` to `[A-Za-z0-9_-]+` (base64url, no padding) — Apache treats path `%2F` as a slash and **404s**. Decrypt opens then `Crypto::decrypt`; **MUST** accept leftover standard base64. **MUST NOT** put `{{ enc }}` into a path (it is still `+/`). Decrypt `=== false` → reject. Still `Auth::can` / ownership. **Pager:** encrypted `data-page` ([40](40-DACORE-LIST-PAGER.md), [11](11-AUTH-AND-CRYPTO.md) §8, [33](33-DACORE-PAGES-AND-UI.md) §13) |
 | **DACore raw SQL (new code)** | Only the queries **added in this chunk** in DACore or a DACore-bound module — existing statements are not checked | A new QueryBuilder chain (`->select(` / `->from(` / `->where(` / `->insert(` / `->update(` / `->delete(`) or new ORM (`Entity`, `hasMany(`) that the user did not explicitly ask for; a one-line bindings array instead of one `'name' => $value` per line; `?` instead of `:name`; `SELECT *`; `UPDATE` / `DELETE` without `WHERE`; a one-row identity read that does not compare the returned id with the requested one; converting an existing chain nobody asked to convert ([06](06-DATABASE.md) §4, §2w) |
@@ -749,6 +752,19 @@ DACore runs on MySQL / MariaDB only, so a database-neutral builder buys nothing 
 - `?` placeholders or `SELECT *` in a new `raw()` statement
 
 Canonical: [06](06-DATABASE.md) §4 "DACore: `raw()` is the default for new code". Compact: `AIRULES/cursor/rules/33-dacore-raw-sql.mdc`.
+
+---
+
+### 2x. Shared hosting with PHP and cron (MUST)
+
+**The deployed application must work on ordinary PHP hosting.** Use PHP web requests, the configured application database and, when needed, PHP jobs invoked by the host's cron. This rule covers the whole module, including installation, updates, webhooks, queues, polling, timers and recovery after a restart. It applies on localhost and in testing as well as on the destination host.
+
+1. **Keep the runtime portable.** The application must keep working after transfer with the module, its documented configuration and the supplied cron entries. A browser, an open terminal, an IDE session or an agent's process must never be needed to keep it alive.
+2. **No persistent processes.** Do not create, start, detach, hide or leave behind a daemon or always-running worker, even in PHP. This includes `php worker.php --loop`, self-restarting scripts, shell helpers, Windows services, Task Scheduler workarounds, systemd, Supervisor and containers. Do not start a helper to make a demo or test appear functional. Do not make PHP launch Python, Node.js, shell commands, a separate queue server or another runtime to perform application work. This covers deployment dependencies. It does not change the project's rules for independent developer tools or browser assets.
+3. **Bound every job.** A cron entry calls a finite PHP task that does a bounded amount of work within the host's limits and exits. Persist unfinished work in the application's database when needed. Protect against overlapping runs, duplicates and stale jobs. Document recovery from a missed invocation. Do not simulate a daemon with repeated self-calls, a keep-alive request or a cron command that starts a permanent loop.
+4. **Ship setup with the module.** State the job's purpose, PHP entry point, exact cron expression and command with clearly identified path placeholders, minimum interval, time limit and verification steps. Include how to detect a missed or failing run. Resolve paths from the deployed project. Do not embed the developer's drive, domain or executable path. Tell the operator which features need cron and what happens until it is configured. Preparing instructions never authorizes editing a crontab, registering a scheduled task or starting a service. Such system changes require their own explicit user request.
+5. **Exceptions require both necessity and consent, in that order.** First show which stated requirement cannot be satisfied with PHP requests and finite PHP cron jobs on the target hosting. Check the actual constraints and explain why a PHP solution, including splitting work across invocations, cannot meet them. Convenience, a local development setup, faster implementation or a preferred architecture are insufficient. Only then may you propose a specific alternative. Explain its deployment, ongoing operation, costs and removal. Wait for the user's explicit approval of that exact exception before adding the dependency, implementing it or starting anything. General permission to build, test, install or deploy a module is insufficient. Record any approved exception and its scope in the module plan. Without approval keep the PHP solution and report any unmet requirement.
+6. **Verify portability.** Check the clean-host case with only the documented PHP and cron setup. Verify that each invocation exits and that changes of machine, closing the browser or a process restart do not strand work. If a live scheduler test was not authorized, report what was verified in isolation and what still needs configuration. Never claim a job runs automatically based on a process started by the agent.
 
 ---
 

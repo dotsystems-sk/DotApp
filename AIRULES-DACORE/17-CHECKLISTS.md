@@ -252,6 +252,8 @@ Tick only the rows for the surface you touched.
 
 ## Finish gate (LAW — [00](00-AGENT-CONTRACT.md) §2c)
 
+- [ ] **PHP and cron (§2x).** Checked every scheduled path, installer and helper for hidden or permanent processes. The module ships the finite PHP commands, cron schedule, limits, overlap protection and recovery checks needed on a new host. Any proposed runtime exception has a documented technical reason and explicit prior user approval. No schedule was installed without authorization.
+
 **MUST** after **every** code chunk. **MUST NOT** claim done until every applicable row was actually grepped — not imagined.
 
 - [ ] **Control slice** ([26](26-CONTROL-SLICE.md)): every control touched has all six parts (action-row markup, listener, route, action, HTTP 200 reply with a specific message, toast on success + `status` 0 + HTTP failure); the control table is in the reply with no empty cell; `php AIRULES/tools/control-check.php <Module>` printed `OK — 0 findings` or each remaining line is explained

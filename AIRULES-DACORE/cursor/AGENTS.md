@@ -2,6 +2,12 @@
 
 You are working on a **DotApp PHP** project (not Laravel/Symfony/CodeIgniter) that has the **DACore** admin module installed.
 
+## Shared hosting with PHP and cron (MUST)
+
+**Build the application to run on ordinary shared hosting using PHP and cron.** Never implement or start a permanent worker, including a PHP loop, or leave a hidden process running to make a feature work. Each scheduled PHP invocation must finish and exit. Ship the cron commands and schedules with the module. Preparing commands gives no permission to install or enable them on a machine.
+
+Only if PHP and cron **cannot** meet a concrete requirement may you propose another runtime or service. Explain the technical limit first. Wait for explicit user approval of that specific exception before designing around it, installing or running it. See `AIRULES/00-AGENT-CONTRACT.md` §2x.
+
 ## Before any edit
 
 1. **Cursor rules mirror (MUST):** compact `.mdc` files live in `AIRULES/cursor/rules/`. `.cursor/rules/` is a non-portable Cursor copy. If that folder is missing files from AIRULES, or AIRULES cursor rules changed: create `.cursor/rules/`, copy `AIRULES/cursor/rules/*.mdc` there, copy `AIRULES/cursor/AGENTS.md` to project-root `AGENTS.md`, and copy `AIRULES/cursor/skills/*` to `.cursor/skills/`. **MUST NOT** write a new law only under `.cursor/`. Canonical: `AIRULES/00-AGENT-CONTRACT.md` §2l, `AIRULES/INSTALL.md`.

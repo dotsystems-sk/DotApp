@@ -200,6 +200,8 @@ Name the real controls using existing law — do **not** write “we will be car
 
 ## 7. Architecture (**MUST**)
 
+**Shared hosting (§2x of [00](00-AGENT-CONTRACT.md)).** Map background work to PHP requests or finite PHP cron tasks. For each task specify its command, schedule, time budget, persistent state, concurrency and recovery after missed runs. Confirm the hosting limits can meet the requested timing. Only a demonstrated impossibility permits proposing an alternative. Obtain explicit user approval before including that dependency in the implementation. Keep cron instructions portable and separate from any request to enable them.
+
 State, in writing:
 
 - Module name

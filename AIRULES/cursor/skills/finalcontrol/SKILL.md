@@ -30,6 +30,7 @@ Final control <Module>:
 - [ ] 7. Comments: CRCchecking — PHPDoc, Why / About / Section
 - [ ] 8. Runtime schema probes = zero (AIRULES/07 §0a)
 - [ ] 8b. No leftover agent helpers (no file or folder whose name starts with _)
+- [ ] 8c. Shared hosting with PHP and cron, finite jobs, portable setup, no unauthorized runtime or scheduling changes
 - [ ] 9. Fix all, re-grep, tests, PLAN log, click list
 ```
 
@@ -115,10 +116,16 @@ Fix in this run:
 - Otherwise delete the file and remove the empty folder.
 - Glob again. Zero matches before the control is done.
 
+## 8c. PHP and cron on shared hosting
+
+Enforce `AIRULES/00-AGENT-CONTRACT.md` §2x. Inspect the module, installer, scripts, dependencies, configuration and deployment notes. Trace each queue, scheduled task and callback to its actual entry point. Search for worker loops, detached commands, self-calls, service setup and calls to external runtimes. Check the matches in context.
+
+Verify the module can move to a clean PHP host with its documented cron entries. For each job check bounded execution, exit, overlap protection, retry behavior, schedule, command and visible failure reporting. A process started manually by the agent cannot count as proof. Report any unmet timing requirement. Another runtime requires a demonstrated PHP and cron limitation followed by explicit user approval. Do not start processes or change host schedules during this review.
+
 ## 9. Fix, verify, report
 
 1. Fix every finding in `app/modules/<Target>/` only.
-2. Re-run the greps of steps 1–8b; `php -l` changed files; `php dotapper.php --module=<Target> --test`.
+2. Re-run the greps of steps 1–8c; `php -l` changed files; `php dotapper.php --module=<Target> --test`.
 3. Append a dated entry to `app/modules/<Target>/PLAN/11-LOG.md`.
 4. Reply in the user’s language: one-line verdict; table area | checked | found | fixed | open; fixes with `file:line`; a **click list** for the operator.
 

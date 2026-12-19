@@ -1,0 +1,12 @@
+---
+description: Require portable PHP applications and finite cron jobs on shared hosting
+alwaysApply: true
+---
+
+# Shared hosting with PHP and cron
+
+**Build the application to run on ordinary shared hosting using PHP and cron.** Never implement or start a permanent worker, including a PHP loop, or leave a hidden process running to make a feature work. Each scheduled PHP invocation must finish and exit. Ship the cron commands and schedules with the module. Preparing commands gives no permission to install or enable them on a machine.
+
+Only if PHP and cron **cannot** meet a concrete requirement may you propose another runtime or service. Explain the technical limit first. Wait for explicit user approval of that specific exception before designing around it, installing or running it. See `AIRULES/00-AGENT-CONTRACT.md` §2x.
+
+Check every entry point, installer, helper, queue and scheduled action. A user asking for a working module or a test has not approved any hidden worker, server changes or external dependency. Keep jobs bounded, prevent duplicate execution and document recovery. Block hand-off if moving the module would break an undisclosed dependency.

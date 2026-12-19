@@ -157,6 +157,8 @@ Tick only the rows for the surface you touched.
 
 ## Finish gate (LAW — [00](00-AGENT-CONTRACT.md) §2c)
 
+- [ ] **PHP and cron (§2x).** Checked every scheduled path, installer and helper for hidden or permanent processes. The module ships the finite PHP commands, cron schedule, limits, overlap protection and recovery checks needed on a new host. Any proposed runtime exception has a documented technical reason and explicit prior user approval. No schedule was installed without authorization.
+
 **MUST** after **every** code chunk. **MUST NOT** claim done until every applicable row was actually grepped — not imagined.
 
 - [ ] Grepped `crcCheck` in **this module**: `Middleware/`, `module.init.php` (`->before` / `Middleware::`), Controllers — **one** call per POST (API prefix **XOR** action). Not on GET/HTML login `before`. Not on `$request->upload()`. New public controller/middleware methods start PHPDoc with **`CRCchecking —`** matching that layer ([25](25-PERFORMANCE-AND-CODE-QUALITY.md) §7)

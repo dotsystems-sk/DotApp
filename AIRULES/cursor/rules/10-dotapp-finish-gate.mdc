@@ -11,6 +11,7 @@ After **every** code chunk **and** before saying done: **MUST** grep this module
 
 | Check | Fail if |
 |-------|---------|
+| **PHP and cron (§2x)** | Application needs a persistent worker, hidden process, open browser, extra runtime or machine-specific setup. A cron task does not exit, lacks portable setup instructions or was enabled without a request. An exception lacks proof of necessity or prior explicit user approval. |
 | **CRC once** | `crcCheck()` in middleware/`before` **and** in the action; CRC on GET; CRC on `$request->upload()`; PHPDoc `CRCchecking —` names a prefix **and** the method still `crcCheck()`; a new public controller/middleware method with no `CRCchecking —` first line |
 | **IDs** | Plain browser id; path token uses raw standard base64 / `{{ enc }}` instead of sealed `[A-Za-z0-9_-]+`; decrypt not checked for `false` |
 | **Queries** | User input in SQL; `$qb->raw()` `?` that is not a binding (comments count) |
